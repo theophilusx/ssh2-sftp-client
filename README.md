@@ -1,75 +1,71 @@
 
 # Table of Contents
 
-1.  [Overview](#orgc5e200e)
-    1.  [Version 12.0.0 Changes](#org92d6f15)
-    2.  [Version 12.0.1 Changes](#org7a1bc57)
-    3.  [Version 12.1.0 Changes](#org2aa2652)
-    4.  [Version 12.1.1 Changes](#org74b279a)
-    5.  [Version 13.0.0 Changes](#org4f078d2)
-    6.  [Background](#org67feea7)
-2.  [Installation](#orgaee5946)
-3.  [Basic Usage](#org8c40dd6)
-4.  [Documentation](#orgce89f1f)
-    1.  [Specifying Paths](#orgbca94f8)
-    2.  [Methods](#org49bab81)
-        1.  [new SftpClient(name, callbacks) ===> SFTP client object](#orgc64efe1)
-        2.  [connect(config) ===> SFTP object](#org88da68b)
-        3.  [list(path, filter) ==> Array[object]](#org4730b31)
-        4.  [exists(path) ==> boolean](#org912290a)
-        5.  [stat(path) ==> object](#org427b0a4)
-        6.  [get(path, dst, options) ==> String|Stream|Buffer](#orgd39eb47)
-        7.  [fastGet(remotePath, localPath, options) ===> string](#orge936acc)
-        8.  [put(src, remotePath, options) ==> string](#org13076f0)
-        9.  [fastPut(localPath, remotePath, options) ==> string](#org054458c)
-        10. [append(input, remotePath, options) ==> string](#orgb108a01)
-        11. [mkdir(path, recursive) ==> string](#orgbf0158d)
-        12. [rmdir(path, recursive) ==> string](#org787b833)
-        13. [delete(path, noErrorOK) ==> string](#org2295f93)
-        14. [rename(fromPath, toPath) ==> string](#org3d40906)
-        15. [posixRename(fromPath, toPath) ==> string](#org820deb5)
-        16. [chmod(path, mode) ==> string](#orgf64b023)
-        17. [realPath(path) ===> string](#org3ffc2fc)
-        18. [cwd() ==> string](#orgb3638de)
-        19. [uploadDir(srcDir, dstDir, options) ==> string](#orge1eea20)
-        20. [downloadDir(srcDir, dstDir, options) ==> string](#org1fb46f9)
-        21. [createReadStream(remotePath, options)) ==> stream object](#orgd191189)
-        22. [createWriteStream(remotePath, options) ==> stream object](#org61436bf)
-        23. [rcopy(srcPath, dstPath) ==> string](#orgec27002)
-        24. [end() ==> boolean](#orgcb756d3)
-        25. [Add and Remove Listeners](#org74a885b)
-5.  [Platform Quirks & Warnings](#orgacad61f)
-    1.  [Server Capabilities](#orgcec4750)
-    2.  [Issues with `fastPut()` and `fastGet()` Methods](#orgb5d907e)
-    3.  [Promises, Events & Managing Exceptions](#org355cc5e)
-        1.  [Adding Custom Handlers](#org92a2299)
-    4.  [Windows Based Servers](#org3e0c82e)
-    5.  [Don't Re-use SftpClient Objects](#org76efc33)
-6.  [FAQ](#org81565c4)
-    1.  [Remote server drops connections with only an end event](#orga532eb8)
-    2.  [How can I pass writeable stream as dst for get method?](#orgb28e01a)
-    3.  [How can I upload files without having to specify a password?](#orgb1000ad)
-    4.  [How can I connect through a Socks Proxy](#orge9b9c27)
-    5.  [Timeout while waiting for handshake or handshake errors](#org8519399)
-    6.  [How can I limit upload/download speed](#org3a0a577)
-    7.  [Connection hangs or fails for larger files](#org0fc9989)
-    8.  [Typescript definitions from older versions](#org2bc9177)
-7.  [Examples](#org9fb7ff6)
-8.  [Troubleshooting](#org440423f)
-    1.  [Common Errors](#org629dd48)
-        1.  [Not returning the promise in a `then()` block](#orgc8338c9)
-        2.  [Mixing Promise Chains and Async/Await](#orgeaeb37e)
-        3.  [Try/catch and Error Handlers](#orga2b2ace)
-        4.  [Server Differences](#org77fc708)
-        5.  [Avoid Concurrent Operations](#orgd331840)
-    2.  [Debugging Support](#org4c4ee8e)
-9.  [Logging Issues](#org6450392)
-10. [Pull Requests](#orgdebb7d5)
-11. [Contributors](#org4aee714)
+1.  [Overview](#orgda57860)
+    1.  [Version 13.0.0 Changes](#orge76f743)
+    2.  [Background](#org83414b7)
+2.  [Installation](#org100fa17)
+3.  [Basic Usage](#orgfc951b1)
+4.  [Documentation](#orgd6cb662)
+    1.  [Specifying Paths](#orgfc90bf2)
+    2.  [Methods](#org9a4a470)
+        1.  [new SftpClient(name, callbacks) ===> SFTP client object](#org17d2795)
+        2.  [connect(config) ===> SFTP object](#orgd0ce484)
+        3.  [list(path, filter) ==> Array[object]](#org64af74c)
+        4.  [exists(path) ==> boolean](#orgf66ccf0)
+        5.  [stat(path) ==> object](#orga1409f4)
+        6.  [get(path, dst, options) ==> String|Stream|Buffer](#org1cd16fb)
+        7.  [fastGet(remotePath, localPath, options) ===> string](#orgd4b7bb7)
+        8.  [put(src, remotePath, options) ==> string](#org1ab17c8)
+        9.  [fastPut(localPath, remotePath, options) ==> string](#orgbabb19c)
+        10. [append(input, remotePath, options) ==> string](#org48c5367)
+        11. [mkdir(path, recursive) ==> string](#org1e70968)
+        12. [rmdir(path, recursive) ==> string](#orgb5a9fbf)
+        13. [delete(path, noErrorOK) ==> string](#orgfd94626)
+        14. [rename(fromPath, toPath) ==> string](#org0880fd4)
+        15. [posixRename(fromPath, toPath) ==> string](#org4cfaaf2)
+        16. [chmod(path, mode) ==> string](#org5cbaaa3)
+        17. [realPath(path) ===> string](#org672a871)
+        18. [cwd() ==> string](#org816ed22)
+        19. [uploadDir(srcDir, dstDir, options) ==> string](#orgab4bbf0)
+        20. [downloadDir(srcDir, dstDir, options) ==> string](#orgf7390de)
+        21. [createReadStream(remotePath, options)) ==> stream object](#org9326f80)
+        22. [createWriteStream(remotePath, options) ==> stream object](#orgc230220)
+        23. [rcopy(srcPath, dstPath) ==> string](#org8c3ba3b)
+        24. [end() ==> boolean](#org6b3c1ba)
+        25. [Add and Remove Listeners](#orgfa35cab)
+5.  [Platform Quirks & Warnings](#orgab4dc4c)
+    1.  [Server Capabilities](#org1d64e4e)
+    2.  [Issues with `fastPut()` and `fastGet()` Methods](#org8096bf6)
+    3.  [Promises, Events & Managing Exceptions](#orgcb8c3e2)
+        1.  [Adding Custom Handlers](#org2832468)
+    4.  [Windows Based Servers](#org3c30dfa)
+    5.  [Don't Re-use SftpClient Objects](#org30c772e)
+6.  [FAQ](#org5688ccc)
+    1.  [Remote server drops connections with only an end event](#org971034e)
+    2.  [How can I pass writeable stream as dst for get method?](#org648c598)
+    3.  [How can I upload files without having to specify a password?](#org7cc55a9)
+    4.  [How can I connect through a Socks Proxy](#orgd7f17f5)
+    5.  [Timeout while waiting for handshake or handshake errors](#orgc2eb6b0)
+    6.  [How can I limit upload/download speed](#orgaa873c2)
+    7.  [Connection hangs or fails for larger files](#orgfb667c8)
+    8.  [Typescript definitions from older versions](#orgc32b953)
+7.  [Examples](#org03c1ffa)
+8.  [Troubleshooting](#org71911e7)
+    1.  [Common Errors](#orgc38e9d1)
+        1.  [Not returning the promise in a `then()` block](#org52a2f19)
+        2.  [Mixing Promise Chains and Async/Await](#org0139d95)
+        3.  [Try/catch and Error Handlers](#org054b97a)
+        4.  [Server Differences](#org42afc3a)
+        5.  [Avoid Concurrent Operations](#org9a9c6e9)
+    2.  [Debugging Support](#org6a73336)
+9.  [Logging Issues](#orgc9da3a1)
+10. [Pull Requests](#org9db2ee4)
+11. [Contributors](#org0144b1a)
 
 
 
-<a id="orgc5e200e"></a>
+<a id="orgda57860"></a>
 
 # Overview
 
@@ -82,84 +78,17 @@ be found on the [SSH2](https://github.com/mscdex/ssh2) project pages. As the ssh
 `ssh2` module, you will find lots of useful information, tips and examples in the `ssh2`
 repository. 
 
-Current stable release is **v13.0.0**.
+Current stable release is **v13.0.1**.
 
 Code has been tested against Node versions 22, 24 and 26. This module requires Node
 22.12.0 or later and is an ES module (ESM only). Node versions prior to 22.12.0 are not
-supported. See [Version 13.0.0 Changes](#org4f078d2) for upgrade information.
+supported. See [Version 13.0.0 Changes](#orge76f743) for upgrade information.
 
 If you find this module useful and you would like to support the on-going maintenance and
 support of users, please consider making a small [donation](https://square.link/u/gB2kSdkY?src=embed).
 
 
-<a id="org92d6f15"></a>
-
-## Version 12.0.0 Changes
-
-The big and breaking change in this version is the removal of the connection retry
-code. This module no longer supports automatic connection retries when establishing the
-initial connection. This functionality was removed for a number of reasons. The main
-reasons are that it significantly complicated the connection handling code and error
-handling in particular and it was seldom useful. In most cases, if the connection failed
-on the first attempt, it would also fail in all subsequent attempts and often resulted in
-just extending the time to failure as multiple retries were attempted.
-
-Another reason this functionality was removed is because if you really want it, it is
-straight forward to create your own wrapper around the connect call which uses one
-of the mnay promise retry packages available. It is much simpler to add a retry mechanism
-for a specific application than it is to implement a flexible solution which supports all
-possible combination of connection options, authentication methods, proxies etc.
-
-
-<a id="org7a1bc57"></a>
-
-## Version 12.0.1 Changes
-
-Bug Fixes
-
--   Fix typo error in specification of generic error code in error handler. Typo was
-    causing an undefined symbol error.
--   Fix bug in stream error handling. Read and write streams had an error handler defined
-    with 'once' rather than 'on'. This caused a bug when an API call caused more than one
-    error. For example, a network connectivity error would cause a stream timeout error
-    followed by a no response from remote host error when the error handler attempted to
-    cleanup and destroy the remote stream. The second error whould not be handled and
-    would bubble up to the  parent node process, which would then exit with an unhandled
-    exception error.
--   Added calls to \_resetEventFlags() to finally clauses to ensure event flags are reset
-    when temp listeners are removed. Without this change, global listeners would not fire
-    when they should after their has been an earlier handled error in the last API call.
-
-
-<a id="org2aa2652"></a>
-
-## Version 12.1.0 Changes
-
-The main change in this version is to address an issue with disconnect when accessing
-Microsoft's SFTP server. Due to the way the Microsoft server implements closing of
-connections, an exception is thrown even when there has been a legitimate request to end
-the connection. The fix is to ignore this specific *error* case. Thanks to @rhyswilliamsza
-for the patch.
-
-
-<a id="org74b279a"></a>
-
-## Version 12.1.1 Changes
-
-Just a minor bug fix for the error handlers. Ensure that the sftp object is invalidated
-after any ECONNRESET to ensure any further attempts to use the sftp connection fail
-immediately. Previously, there was an edge case where a connect abruptly closed by the
-remote server could result in either a long timeout error or a hanging promise which never
-fulfills or rejects. Now the internal sftp object is cleared whenever a ECONNRESET event
-occurs as this event indicates the remote server has closed the connection.
-
-Note that as ECONNRESET events are triggered by the remote server closing the connection,
-there is little error information the client can report. It is generally necessary to
-check the remote SFTP server logs in order to determine why the remote server closed the
-connection. 
-
-
-<a id="org4f078d2"></a>
+<a id="orge76f743"></a>
 
 ## Version 13.0.0 Changes
 
@@ -182,7 +111,7 @@ This is a breaking release.
     lint config are ESM, coverage uses c8 and mocha is upgraded to v12.
 
 
-<a id="org67feea7"></a>
+<a id="org83414b7"></a>
 
 ## Background
 
@@ -293,14 +222,14 @@ when working with some poorly behaved sftp servers, an sftp connection will be l
 with no indication as to reason. This can make diagnosis and bug tracking frustrating. 
 
 
-<a id="orgaee5946"></a>
+<a id="org100fa17"></a>
 
 # Installation
 
     npm install ssh2-sftp-client
 
 
-<a id="org8c40dd6"></a>
+<a id="orgfc951b1"></a>
 
 # Basic Usage
 
@@ -321,7 +250,7 @@ with no indication as to reason. This can make diagnosis and bug tracking frustr
     });
 
 
-<a id="orgce89f1f"></a>
+<a id="orgd6cb662"></a>
 
 # Documentation
 
@@ -341,7 +270,7 @@ package, remove it. It describes an older version of the API and can conflict wi
 bundled declarations.
 
 
-<a id="orgbca94f8"></a>
+<a id="orgfc90bf2"></a>
 
 ## Specifying Paths
 
@@ -398,12 +327,12 @@ This will copy the local file `test.txt` to the remote file `test-copy.txt`
 in the directory `/remote/dir`.
 
 
-<a id="org49bab81"></a>
+<a id="org9a4a470"></a>
 
 ## Methods
 
 
-<a id="orgc64efe1"></a>
+<a id="org17d2795"></a>
 
 ### new SftpClient(name, callbacks) ===> SFTP client object
 
@@ -446,7 +375,7 @@ client has thrown the error.
           });
 
 
-<a id="org88da68b"></a>
+<a id="orgd0ce484"></a>
 
 ### connect(config) ===> SFTP object
 
@@ -522,7 +451,7 @@ available [here](https://github.com/mscdex/ssh2#user-content-client-methods)
         });
 
 
-<a id="org4730b31"></a>
+<a id="org64af74c"></a>
 
 ### list(path, filter) ==> Array[object]
 
@@ -584,7 +513,7 @@ directory.
         }
 
 
-<a id="org912290a"></a>
+<a id="orgf66ccf0"></a>
 
 ### exists(path) ==> boolean
 
@@ -619,7 +548,7 @@ if it exists or false if it does not.
           });
 
 
-<a id="org427b0a4"></a>
+<a id="orga1409f4"></a>
 
 ### stat(path) ==> object
 
@@ -666,7 +595,7 @@ Returns the attributes associated with the object pointed to by `path`.
           });
 
 
-<a id="orgd39eb47"></a>
+<a id="org1cd16fb"></a>
 
 ### get(path, dst, options) ==> String|Stream|Buffer
 
@@ -734,7 +663,7 @@ better off using the `fastGet()` method.
         decompress a gzip file 'on the fly'.
 
 
-<a id="orge936acc"></a>
+<a id="orgd4b7bb7"></a>
 
 ### fastGet(remotePath, localPath, options) ===> string
 
@@ -783,7 +712,7 @@ simply won't work or will result in truncated/corrupted data.
           });
 
 
-<a id="org13076f0"></a>
+<a id="org1ab17c8"></a>
 
 ### put(src, remotePath, options) ==> string
 
@@ -848,7 +777,7 @@ stream are piped to the `remotePath` on the server.
     -   **Tip:** If the src argument is a path string, consider just using `fastPut()`.
 
 
-<a id="org054458c"></a>
+<a id="orgbabb19c"></a>
 
 ### fastPut(localPath, remotePath, options) ==> string
 
@@ -898,7 +827,7 @@ fail completely or it may result in truncated or corrupted data transfers.
           });
 
 
-<a id="orgb108a01"></a>
+<a id="org48c5367"></a>
 
 ### append(input, remotePath, options) ==> string
 
@@ -943,7 +872,7 @@ in to the file.
           });
 
 
-<a id="orgbf0158d"></a>
+<a id="org1e70968"></a>
 
 ### mkdir(path, recursive) ==> string
 
@@ -972,7 +901,7 @@ defaults to false.
           });
 
 
-<a id="org787b833"></a>
+<a id="orgb5a9fbf"></a>
 
 ### rmdir(path, recursive) ==> string
 
@@ -1008,7 +937,7 @@ prevent removal of non-empty directories.
           });
 
 
-<a id="org2295f93"></a>
+<a id="orgfd94626"></a>
 
 ### delete(path, noErrorOK) ==> string
 
@@ -1036,7 +965,7 @@ Delete a file on the remote server.
           });
 
 
-<a id="org3d40906"></a>
+<a id="org0880fd4"></a>
 
 ### rename(fromPath, toPath) ==> string
 
@@ -1065,7 +994,7 @@ necessary permissions to modify the remote file.
           });
 
 
-<a id="org820deb5"></a>
+<a id="org4cfaaf2"></a>
 
 ### posixRename(fromPath, toPath) ==> string
 
@@ -1098,7 +1027,7 @@ protocol and therefore is not supported on all sftp servers.
       });
 
 
-<a id="orgf64b023"></a>
+<a id="org5cbaaa3"></a>
 
 ### chmod(path, mode) ==> string
 
@@ -1126,7 +1055,7 @@ directory.
           });
 
 
-<a id="org3ffc2fc"></a>
+<a id="org672a871"></a>
 
 ### realPath(path) ===> string
 
@@ -1145,14 +1074,14 @@ exists. instead, use the `exist()` method.
     does not expand '~'.
 
 
-<a id="orgb3638de"></a>
+<a id="org816ed22"></a>
 
 ### cwd() ==> string
 
 Returns what the server believes is the current remote working directory.
 
 
-<a id="orge1eea20"></a>
+<a id="orgab4bbf0"></a>
 
 ### uploadDir(srcDir, dstDir, options) ==> string
 
@@ -1248,7 +1177,7 @@ remote SFTP server will result in failures.
           });
 
 
-<a id="org1fb46f9"></a>
+<a id="orgf7390de"></a>
 
 ### downloadDir(srcDir, dstDir, options) ==> string
 
@@ -1257,6 +1186,12 @@ directory specified by `dstDir`. The `dstDir` directory will be created if
 required. All sub directories within `srcDir` will also be copied. Any existing
 files in the local path will be overwritten. No files in the local path will be
 deleted.
+
+Names of remote directory entries are treated as untrusted. If a remote entry
+name is empty, is `.` or `..`, or contains a path separator (`/` or `\`), a NUL
+character or a drive prefix (e.g. `C:`), the method rejects with an error with
+code `ERR_BAD_PATH` before anything is downloaded. This prevents a malicious or
+compromised server from writing files outside `dstDir`.
 
 The method also emits `download` events to provide a way to monitor download
 progress. The download event listener is called with one argument, an object
@@ -1337,7 +1272,7 @@ services.
           });
 
 
-<a id="orgd191189"></a>
+<a id="org9326f80"></a>
 
 ### createReadStream(remotePath, options)) ==> stream object
 
@@ -1359,7 +1294,7 @@ removing listeners etc.
     -   **end:** Position to stop reading bytes (inclusive).
 
 
-<a id="org61436bf"></a>
+<a id="orgc230220"></a>
 
 ### createWriteStream(remotePath, options) ==> stream object
 
@@ -1378,7 +1313,7 @@ including closing any file descriptors and removing listeners etc.
         changing flag to 'r+'.
 
 
-<a id="orgec27002"></a>
+<a id="org8c3ba3b"></a>
 
 ### rcopy(srcPath, dstPath) ==> string
 
@@ -1391,7 +1326,7 @@ overwrites allowed.
 -   **dstPath:** Path to where the copy will be created specified as a string
 
 
-<a id="orgcb756d3"></a>
+<a id="org6b3c1ba"></a>
 
 ### end() ==> boolean
 
@@ -1414,7 +1349,7 @@ resources. This function also removes all listeners associated with the client.
           });
 
 
-<a id="org74a885b"></a>
+<a id="orgfa35cab"></a>
 
 ### Add and Remove Listeners
 
@@ -1441,12 +1376,12 @@ them have any meaning in the context of SFTP. These are
     the `end()` method automatically removes all listeners from the client object.
 
 
-<a id="orgacad61f"></a>
+<a id="orgab4dc4c"></a>
 
 # Platform Quirks & Warnings
 
 
-<a id="orgcec4750"></a>
+<a id="org1d64e4e"></a>
 
 ## Server Capabilities
 
@@ -1469,7 +1404,7 @@ additional steps to simulate missing functionality etc. You want to use a CLI
 program which does as little as possible.
 
 
-<a id="orgb5d907e"></a>
+<a id="org8096bf6"></a>
 
 ## Issues with `fastPut()` and `fastGet()` Methods
 
@@ -1491,7 +1426,7 @@ is what `ssh2-sftp-client` does - for example, see the `!downloadDir()` and
 `uploadDir()` methods.
 
 
-<a id="org355cc5e"></a>
+<a id="orgcb8c3e2"></a>
 
 ## Promises, Events & Managing Exceptions
 
@@ -1559,7 +1494,7 @@ property of the client object, effectively ensuring any subsequent calls are
 rejected and in the case of an error, send the error to the console.
 
 
-<a id="org92a2299"></a>
+<a id="org2832468"></a>
 
 ### Adding Custom Handlers
 
@@ -1572,7 +1507,7 @@ it will be called before any global or promise local events. See the
 documentation for the `on()` method for details.
 
 
-<a id="org3e0c82e"></a>
+<a id="org3c30dfa"></a>
 
 ## Windows Based Servers
 
@@ -1593,7 +1528,7 @@ The best way to avoid this issue is to not re-use client objects. Always
 generate a new sftp client object for each new connection.
 
 
-<a id="org76efc33"></a>
+<a id="org30c772e"></a>
 
 ## Don't Re-use SftpClient Objects
 
@@ -1612,12 +1547,12 @@ but after you have called end(), you should not try to re-use the object with
 a further connect() call. Create a new object instead.
 
 
-<a id="org81565c4"></a>
+<a id="org5688ccc"></a>
 
 # FAQ
 
 
-<a id="orga532eb8"></a>
+<a id="org971034e"></a>
 
 ## Remote server drops connections with only an end event
 
@@ -1647,7 +1582,7 @@ that the 1st connection has completed authentication before the 11th connection
 is attempted.
 
 
-<a id="orgb28e01a"></a>
+<a id="org648c598"></a>
 
 ## How can I pass writeable stream as dst for get method?
 
@@ -1711,7 +1646,7 @@ bring them across before saving to local file system.
       });
 
 
-<a id="orgb1000ad"></a>
+<a id="org7cc55a9"></a>
 
 ## How can I upload files without having to specify a password?
 
@@ -1746,7 +1681,7 @@ configuration.
     }
 
 
-<a id="orge9b9c27"></a>
+<a id="orgd7f17f5"></a>
 
 ## How can I connect through a Socks Proxy
 
@@ -1781,7 +1716,7 @@ When a SOCKS 5 client is connected it must be ingested by ssh2-sftp-client immed
     // client is connected
 
 
-<a id="org8519399"></a>
+<a id="orgc2eb6b0"></a>
 
 ## Timeout while waiting for handshake or handshake errors
 
@@ -1802,7 +1737,7 @@ information to match the names with the accepted algorithm names documented in
 the `ssh2` README to set the properties in the `algorithms` object.
 
 
-<a id="org3a0a577"></a>
+<a id="orgaa873c2"></a>
 
 ## How can I limit upload/download speed
 
@@ -1844,7 +1779,7 @@ that may cause \_get Permission Denied error in ssh2-streams.
     }
 
 
-<a id="org0fc9989"></a>
+<a id="orgfb667c8"></a>
 
 ## Connection hangs or fails for larger files
 
@@ -1860,7 +1795,7 @@ throughput speed. A common value to use is an MTU of 1400.
 For more explanation, see [issue #342](https://github.com/theophilusx/ssh2-sftp-client/issues/342).
 
 
-<a id="org2bc9177"></a>
+<a id="orgc32b953"></a>
 
 ## Typescript definitions from older versions
 
@@ -1873,7 +1808,7 @@ Under TypeScript's `module: node16` setting, ES-only packages cannot be loaded w
 `require()`. Use `nodenext` (or later), or a bundler resolution mode.
 
 
-<a id="org9fb7ff6"></a>
+<a id="org03c1ffa"></a>
 
 # Examples
 
@@ -1884,7 +1819,7 @@ handling and may contain errors. However, I think they are still useful for
 helping developers see how the module and API can be used.
 
 
-<a id="org440423f"></a>
+<a id="org71911e7"></a>
 
 # Troubleshooting
 
@@ -1925,7 +1860,7 @@ trying to determine if the issue is with the underlying `ssh2` module or
 the `ssh2-sftp-client` wrapper module.
 
 
-<a id="org629dd48"></a>
+<a id="orgc38e9d1"></a>
 
 ## Common Errors
 
@@ -1935,7 +1870,7 @@ against this module. Please check for some of these before logging your
 issue.
 
 
-<a id="orgc8338c9"></a>
+<a id="org52a2f19"></a>
 
 ### Not returning the promise in a `then()` block
 
@@ -1987,7 +1922,7 @@ happening is that the connection is being ended before the transfer has
 completed.
 
 
-<a id="orgeaeb37e"></a>
+<a id="org0139d95"></a>
 
 ### Mixing Promise Chains and Async/Await
 
@@ -2057,7 +1992,7 @@ as either
     }
 
 
-<a id="orga2b2ace"></a>
+<a id="org054b97a"></a>
 
 ### Try/catch and Error Handlers
 
@@ -2086,7 +2021,7 @@ and find where errors are raised asynchronously and use an event handler or
 some other mechanism to manage any errors raised.
 
 
-<a id="org77fc708"></a>
+<a id="org42afc3a"></a>
 
 ### Server Differences
 
@@ -2111,7 +2046,7 @@ client has requested the connection be terminated. The same SFTP server
 running natively on Windows does not appear to exhibit such behaviour.
 
 
-<a id="orgd331840"></a>
+<a id="org9a9c6e9"></a>
 
 ### Avoid Concurrent Operations
 
@@ -2131,7 +2066,7 @@ switching does occur (i.e. the request is not completed in a single run).
 Some SFTP servers will handle concurrent operations better than others.
 
 
-<a id="org4c4ee8e"></a>
+<a id="org6a73336"></a>
 
 ## Debugging Support
 
@@ -2162,7 +2097,7 @@ based on messages which start with 'CLIENT' e.g.
     }
 
 
-<a id="org6450392"></a>
+<a id="orgc9da3a1"></a>
 
 # Logging Issues
 
@@ -2188,7 +2123,7 @@ Perhaps the best assistance is a minimal reproducible example of the issue. Once
 the issue can be readily reproduced, it can usually be fixed very quickly.
 
 
-<a id="orgdebb7d5"></a>
+<a id="org9db2ee4"></a>
 
 # Pull Requests
 
@@ -2219,7 +2154,7 @@ your pull request what level of change it represents i.e.
     bug.
 
 
-<a id="org4aee714"></a>
+<a id="org0144b1a"></a>
 
 # Contributors
 
