@@ -1,6 +1,5 @@
 import { Client } from 'ssh2';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import concat from 'concat-stream';
 import { join, parse, relative, isAbsolute, sep } from 'node:path';
 import {
@@ -16,10 +15,9 @@ import {
   isSafeEntryName,
 } from './utils.js';
 import { errorCode } from './constants.js';
+import pkg from '../package.json' with { type: 'json' };
 
-const { version: packageVersion } = JSON.parse(
-  fs.readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'),
-);
+const packageVersion = pkg.version;
 
 class SftpClient {
   constructor(
